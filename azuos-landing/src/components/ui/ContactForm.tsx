@@ -15,10 +15,12 @@ const campo =
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [tamanho, setTamanho] = useState(0);
+  const [mensagemErro, setMensagemErro] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("enviando");
+    setMensagemErro("");
 
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
@@ -29,6 +31,14 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
+
+      // 400 = dado inválido: mostra ao visitante o que corrigir.
+      if (res.status === 400) {
+        const corpo = await res.json().catch(() => null);
+        setMensagemErro(typeof corpo?.error === "string" ? corpo.error : "");
+        setStatus("erro");
+        return;
+      }
 
       if (!res.ok) throw new Error("Falha no envio");
 
@@ -83,7 +93,7 @@ export default function ContactForm() {
               type="text"
               required
               autoComplete="email"
-              placeholder="voce@empresa.com.br"
+              placeholder="E-mail ou (88) 99999-9999"
               className={campo}
             />
           </div>
@@ -130,7 +140,8 @@ export default function ContactForm() {
         >
           {status === "enviado" && "Mensagem enviada! Vamos te responder em breve."}
           {status === "erro" &&
-            "Não foi possível enviar agora. Tente de novo ou fale no WhatsApp."}
+            (mensagemErro ||
+              "Não foi possível enviar agora. Tente de novo ou fale no WhatsApp.")}
         </p>
       </form>
 

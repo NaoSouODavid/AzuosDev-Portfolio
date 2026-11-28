@@ -1,5 +1,5 @@
 // TODO: trocar pelo domínio próprio assim que ele for configurado na Vercel
-export const SITE_URL = "https://azuos-dev.vercel.app";
+export const SITE_URL = "https://azuosdev.com.br";
 
 export const SITE_NAME = "Azuos Dev";
 

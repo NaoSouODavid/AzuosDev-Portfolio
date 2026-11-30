@@ -8,6 +8,13 @@ export type Sistema = {
 
 export const sistemas: Sistema[] = [
   {
+    nome: "Azuos PDV",
+    descricao: "Caixa para depósitos de material de construção — vende até sem internet",
+    tags: ["Desktop", "Mobile App"],
+    imagem: "/sistemas/azuos-pdv.png",
+    link: "https://pdv.azuosdev.com.br/",
+  },
+  {
     nome: "Ucatálogo",
     descricao: "Catálogo digital para empresas divulgarem seus produtos",
     tags: ["Web App"],

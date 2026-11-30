@@ -1,5 +1,6 @@
 import ContactForm from "@/components/ui/ContactForm";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { sistemas } from "@/data/sistemas";
 
 const destaques: { titulo: string; href: string; destino: string; icon: IconName }[] = [
   { titulo: "Sistemas feitos para o seu processo", href: "#servicos", destino: "Ver serviços", icon: "code" },
@@ -7,7 +8,7 @@ const destaques: { titulo: string; href: string; destino: string; icon: IconName
   { titulo: "Orçamento com escopo, prazo e valor", href: "#processo", destino: "Ver processo", icon: "receipt" },
   { titulo: "Pagamento dividido por etapa", href: "#faq", destino: "Ver pagamento", icon: "wallet" },
   { titulo: "Garantia com correções incluídas", href: "#processo", destino: "Ver garantia", icon: "shield" },
-  { titulo: "3 sistemas reais em produção", href: "#projetos", destino: "Ver projetos", icon: "layers" },
+  { titulo: `${sistemas.length} sistemas reais em produção`, href: "#projetos", destino: "Ver projetos", icon: "layers" },
 ];
 
 export default function Hero() {
